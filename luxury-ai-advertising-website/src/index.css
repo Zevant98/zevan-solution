@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg: #000000;
+  --fg: #ffffff;
+  --mute: rgba(255, 255, 255, 0.84);
+  --card: #0c0c0c;
+  --line: rgba(255, 255, 255, 0.18);
+  --gold: #e0b95f;
+  --body-weight: 500;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #fbfbf8;
+  --fg: #050505;
+  --mute: rgba(0, 0, 0, 0.78);
+  --card: #ffffff;
+  --line: rgba(0, 0, 0, 0.16);
+  --gold: #8a6212;
+  --body-weight: 500;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-mute: var(--mute);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --font-script: "Great Vibes", cursive;
+  --font-slogan: "Cinzel Decorative", serif;
+  --font-display: "Bodoni Moda", serif;
+  --font-body: "Outfit", sans-serif;
+  --font-wide: "Syne", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Outfit", sans-serif;
+  font-weight: var(--body-weight);
+  transition: background-color 0.5s ease, color 0.5s ease;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold);
+  color: #000;
+}
+
+/* ---------- reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(44px) rotateX(10deg);
+  transform-origin: 50% 100%;
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- marquee ---------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-rev {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+.marquee-track.rev {
+  animation-name: marquee-rev;
+  animation-duration: 56s;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ---------- 3D hero ---------- */
+@keyframes cubespin {
+  from { transform: rotateX(-18deg) rotateY(0deg); }
+  to { transform: rotateX(-18deg) rotateY(360deg); }
+}
+.cube {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  transform-style: preserve-3d;
+  animation: cubespin 16s linear infinite;
+}
+.cube > div {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  border: 1px solid #e0b95f;
+  display: grid;
+  place-items: center;
+  backface-visibility: visible;
+  opacity: 0.96;
+}
+.cube > div img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+.cube .f1 { transform: translateZ(75px); }
+.cube .f2 { transform: rotateY(90deg) translateZ(75px); }
+.cube .f3 { transform: rotateY(180deg) translateZ(75px); }
+.cube .f4 { transform: rotateY(-90deg) translateZ(75px); }
+.cube .f5 { transform: rotateX(90deg) translateZ(75px); }
+.cube .f6 { transform: rotateX(-90deg) translateZ(75px); }
+
+@keyframes orbit-a {
+  from { transform: translateZ(-60px) rotateX(74deg) rotateZ(0deg); }
+  to { transform: translateZ(-60px) rotateX(74deg) rotateZ(360deg); }
+}
+@keyframes orbit-b {
+  from { transform: translateZ(-30px) rotateX(74deg) rotateY(-24deg) rotateZ(360deg); }
+  to { transform: translateZ(-30px) rotateX(74deg) rotateY(-24deg) rotateZ(0deg); }
+}
+.orbit-a { animation: orbit-a 22s linear infinite; }
+.orbit-b { animation: orbit-b 30s linear infinite; }
+
+@keyframes floaty {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -14px; }
+}
+.floaty { animation: floaty 5s ease-in-out infinite; }
+.floaty-2 { animation: floaty 6.5s ease-in-out -2s infinite; }
+
+/* ---------- text shine ---------- */
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+.gold-text {
+  background: linear-gradient(100deg, var(--gold) 0%, var(--fg) 25%, var(--gold) 50%, var(--fg) 75%, var(--gold) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 7s linear infinite;
+}
+
+/* ---------- loader ---------- */
+@keyframes loaderpulse {
+  0%, 100% { transform: scale(1) rotateY(0); }
+  50% { transform: scale(1.08) rotateY(180deg); }
+}
+@keyframes loaderbar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.loader-logo { animation: loaderpulse 1.6s ease-in-out infinite; }
+.loader-bar { transform-origin: left; animation: loaderbar 1.5s ease-in-out forwards; }
+
+/* ---------- theme toggle ---------- */
+@keyframes wiggle {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: -18deg; }
+  75% { rotate: 18deg; }
+}
+.wiggle { animation: wiggle 0.5s ease; }
+@keyframes bubble {
+  0% { opacity: 0; transform: translateY(-6px) scale(0.85); }
+  12%, 85% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+.bubble { animation: bubble 2s ease forwards; }
+
+/* ---------- misc ---------- */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(224, 185, 95, 0.5); }
+  100% { box-shadow: 0 0 0 18px rgba(224, 185, 95, 0); }
+}
+.pulse-ring { animation: pulse-ring 2s ease-out infinite; }
+
+@keyframes slideup {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.slideup { animation: slideup 0.6s ease both; }
+
+@keyframes fadein {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fadein { animation: fadein 0.4s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
